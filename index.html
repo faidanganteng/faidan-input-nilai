@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Aplikasi Nilai Mahasiswa</title>
+  <style>
+    /* 🌈 Reset dan font */
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Poppins", sans-serif;
+      background: radial-gradient(circle at 20% 30%, #1e1b4b, #0f172a);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 40px 20px;
+      color: #e2e8f0;
+      overflow-x: hidden;
+    }
+
+    /* 🌟 Animasi halus masuk */
+    @keyframes fadeUp {
+      from {opacity: 0; transform: translateY(20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 25px;
+      padding: 40px 50px;
+      box-shadow: 0 0 40px rgba(99,102,241,0.3);
+      animation: fadeUp 0.8s ease forwards;
+    }
+
+    h1 {
+      text-align: center;
+      font-size: 2.8rem;
+      background: linear-gradient(135deg, #60a5fa, #a78bfa, #34d399);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 35px;
+      letter-spacing: 1px;
+    }
+
+    /* 🧊 Form Card */
+    .form-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 20px;
+      padding: 30px;
+      margin-bottom: 35px;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+      transition: all 0.4s ease;
+    }
+
+    .form-card:hover {
+      transform: scale(1.01);
+      box-shadow: 0 8px 35px rgba(99,102,241,0.4);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 14px;
+      border-radius: 12px;
+      border: 1.5px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.05);
+      color: #f1f5f9;
+      font-size: 1rem;
+      transition: 0.3s;
+    }
+
+    input::placeholder {
+      color: #94a3b8;
+    }
+
+    input:focus {
+      border-color: #60a5fa;
+      box-shadow: 0 0 10px rgba(96,165,250,0.5);
+      outline: none;
+      background: rgba(255,255,255,0.1);
+    }
+
+    /* 💾 Tombol Simpan */
+    .btn-primary {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4);
+      color: white;
+      font-weight: 600;
+      border: none;
+      border-radius: 15px;
+      cursor: pointer;
+      font-size: 1.1rem;
+      transition: all 0.4s ease;
+      letter-spacing: 0.5px;
+      box-shadow: 0 0 15px rgba(59,130,246,0.5);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 0 25px rgba(167,139,250,0.7);
+    }
+
+    /* 📊 Table Card */
+    .table-card {
+      background: rgba(255,255,255,0.08);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    thead {
+      background: linear-gradient(135deg, #3b82f6, #8b5cf6);
+      color: #fff;
+    }
+
+    th, td {
+      padding: 16px 18px;
+      text-align: left;
+    }
+
+    tbody tr {
+      transition: all 0.3s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    tbody tr:hover {
+      background: rgba(59,130,246,0.15);
+      transform: scale(1.01);
+    }
+
+    /* 🎓 Badge Nilai */
+    .grade {
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 25px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: white;
+      text-shadow: 0 0 6px rgba(0,0,0,0.3);
+    }
+
+    .grade-A {background: #10B981;}
+    .grade-B {background: #3B82F6;}
+    .grade-C {background: #F59E0B;}
+    .grade-D {background: #F97316;}
+    .grade-E {background: #EF4444;}
+
+    /* 🗑️ Tombol Delete */
+    .btn-delete {
+      background: linear-gradient(135deg, #ef4444, #f43f5e);
+      color: white;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+      font-weight: 500;
+    }
+
+    .btn-delete:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 15px rgba(239,68,68,0.6);
+    }
+
+    /* 💬 State kosong */
+    .empty-state td {
+      text-align: center;
+      padding: 45px;
+      color: #94a3b8;
+      font-style: italic;
+    }
+
+    /* ⚡ Footer */
+    footer {
+      margin-top: 50px;
+      color: #94a3b8;
+      text-align: center;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    footer span {
+      color: #60a5fa;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>📘 Aplikasi Nilai Mahasiswa</h1>
+
+    <form id="form-nilai" class="form-card">
+      <div class="form-row">
+        <input type="text" id="nim" placeholder="NIM" required>
+        <input type="text" id="nama" placeholder="Nama Lengkap" required>
+      </div>
+
+      <div class="form-row">
+        <input type="number" id="tugas" placeholder="Nilai Tugas (0-100)" min="0" max="100" required>
+        <input type="number" id="uts" placeholder="Nilai UTS (0-100)" min="0" max="100" required>
+        <input type="number" id="uas" placeholder="Nilai UAS (0-100)" min="0" max="100" required>
+      </div>
+
+      <button type="submit" class="btn-primary">💾 Simpan Data</button>
+    </form>
+
+    <div class="table-card">
+      <table>
+        <thead>
+          <tr>
+            <th>NIM</th>
+            <th>Nama</th>
+            <th>Tugas</th>
+            <th>UTS</th>
+            <th>UAS</th>
+            <th>Nilai Akhir</th>
+            <th>Grade</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <tr class="empty-state">
+            <td colspan="8">Belum ada data mahasiswa. Silakan tambahkan data baru.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <footer>
+    <p>Made with 💙 by <span>FAIDAN ALHAQIQI</span></p>
+  </footer>
+
+  <!-- FIREBASE + FIRESTORE -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getFirestore, collection, addDoc, getDocs, deleteDoc, doc
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyByaOyjoi3FgcEUb67b2poEg6qFjjpMepQ",
+      authDomain: "aplikasi-nilai-mahasiswa-ae6d0.firebaseapp.com",
+      projectId: "aplikasi-nilai-mahasiswa-ae6d0",
+      storageBucket: "aplikasi-nilai-mahasiswa-ae6d0.firebasestorage.app",
+      messagingSenderId: "743738514917",
+      appId: "1:743738514917:web:a4380e64d8d35254b9e30c",
+      measurementId: "G-S07YZQ8E8H"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const mahasiswaRef = collection(db, "mahasiswa");
+
+    function calculateFinalGrade(tugas, uts, uas) {
+      return (tugas * 0.3) + (uts * 0.35) + (uas * 0.35);
+    }
+
+    function getGrade(finalScore) {
+      if (finalScore >= 85) return 'A';
+      if (finalScore >= 70) return 'B';
+      if (finalScore >= 60) return 'C';
+      if (finalScore >= 50) return 'D';
+      return 'E';
+    }
+
+    async function renderTable() {
+      const tbody = document.getElementById("table-body");
+      const snapshot = await getDocs(mahasiswaRef);
+
+      if (snapshot.empty) {
+        tbody.innerHTML = '<tr class="empty-state"><td colspan="8">Belum ada data mahasiswa. Silakan tambahkan data baru.</td></tr>';
+        return;
+      }
+
+      let rows = "";
+      snapshot.forEach((docSnap) => {
+        const data = docSnap.data();
+        const finalScore = calculateFinalGrade(data.tugas, data.uts, data.uas);
+        const grade = getGrade(finalScore);
+
+        rows += `
+          <tr>
+            <td>${data.nim}</td>
+            <td>${data.nama}</td>
+            <td>${data.tugas}</td>
+            <td>${data.uts}</td>
+            <td>${data.uas}</td>
+            <td>${finalScore.toFixed(2)}</td>
+            <td><span class="grade grade-${grade}">${grade}</span></td>
+            <td><button class="btn-delete" data-id="${docSnap.id}">🗑️</button></td>
+          </tr>
+        `;
+      });
+
+      tbody.innerHTML = rows;
+
+      document.querySelectorAll(".btn-delete").forEach((btn) => {
+        btn.addEventListener("click", async (e) => {
+          const id = e.target.getAttribute("data-id");
+          if (confirm("Yakin ingin menghapus data ini?")) {
+            await deleteDoc(doc(db, "mahasiswa", id));
+            renderTable();
+          }
+        });
+      });
+    }
+
+    document.getElementById("form-nilai").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const nim = document.getElementById("nim").value.trim();
+      const nama = document.getElementById("nama").value.trim();
+      const tugas = parseFloat(document.getElementById("tugas").value);
+      const uts = parseFloat(document.getElementById("uts").value);
+      const uas = parseFloat(document.getElementById("uas").value);
+
+      if (!nim || !nama) return alert("Lengkapi data mahasiswa!");
+
+      await addDoc(mahasiswaRef, { nim, nama, tugas, uts, uas });
+      e.target.reset();
+      renderTable();
+    });
+
+    renderTable();
+  </script>
+</body>
+</html>
